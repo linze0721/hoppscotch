@@ -192,8 +192,11 @@ const logConfigValidationIssues = () => {
   console.warn(
     `[Hoppscotch Admin] Save blocked — ${issues.length} configuration field(s) need attention:`,
   );
-  // eslint-disable-next-line no-console
-  console.table(rows);
+  // Per-field table is dev-only; the warning above is the prod breadcrumb.
+  if (import.meta.env.DEV) {
+    // eslint-disable-next-line no-console
+    console.table(rows);
+  }
 };
 
 // Logs diagnostics and surfaces the highest-priority blocking toast, returning
