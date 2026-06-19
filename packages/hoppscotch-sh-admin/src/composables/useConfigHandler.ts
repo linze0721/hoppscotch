@@ -226,10 +226,9 @@ export function useConfigHandler(updatedConfigs?: ServerConfigs) {
   const isCustomMailConfigEnabled =
     updatedConfigs?.mailConfigs.fields.mailer_use_custom_configs;
 
-  // Derived from the single source of truth in helpers/configs. Kept on the
-  // composable's public API (returned below) so enterprise overlays that
-  // still import them keep working — internally, settings.vue reads the
-  // issue list directly.
+  // Thin shims over getConfigValidationIssues. settings.vue no longer calls
+  // these — kept on the public API for any downstream fork that destructures
+  // them from useConfigHandler().
   const AreAnyConfigFieldsEmpty = (config: ServerConfigs): boolean =>
     hasGuardIssue(getConfigValidationIssues(config), 'required');
 
